@@ -133,13 +133,9 @@
               # Bundle JetBrains Mono (ghostty's default font) as a system font
               { src = "${pkgs.jetbrains-mono}/share/fonts/truetype"; dst = "fonts/truetype/jetbrains-mono"; }
               # Bundle default ghostty config (seeded into ~/.config/ghostty/
-              # on first run by the wrapper — see GHOSTTY_DEFAULT_CONFIG above)
-              # NOTE: nix2deb's extraShareCopies does `cp -rL "$src/."` which requires
-              # src to be a directory, so wrap the file in one (workaround).
-              { src = pkgs.runCommand "ghostty-default-config" { } ''
-                  mkdir -p $out/ghostty
-                  install -Dm644 ${./config.ghostty} $out/ghostty/config.ghostty
-                ''; dst = "ghostty/default-config"; }
+              # on first run by the wrapper — see GHOSTTY_DEFAULT_CONFIG above).
+              # File src + file dst: supported by nix2deb >= 45fa235.
+              { src = ./config.ghostty; dst = "ghostty/default-config/ghostty/config.ghostty"; }
             ];
 
             # Note: "terminfo" omitted from shareFiles to avoid conflict with ncurses-term

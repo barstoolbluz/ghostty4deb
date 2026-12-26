@@ -66,11 +66,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1774831446,
-        "narHash": "sha256-qBSqmD6pgFIEB3DfE3E3GgNBb/MPCNLHSJ2RA04WJYU=",
+        "lastModified": 1798251558,
+        "narHash": "sha256-Rd1vI5N5JAVBqbAcZnUJzANvQn+F6kZbl4jef7kEbgM=",
         "owner": "barstoolbluz",
         "repo": "nix2deb",
-        "rev": "7a90de17e66e4dfd27da8d5e4ada4e6f3c731b25",
+        "rev": "45fa235dfd750906afcf635b7cb670c6bacc2083",
         "type": "github"
       },
       "original": {
