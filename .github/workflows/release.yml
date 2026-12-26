@@ -63,7 +63,9 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           TAG="${GITHUB_REF#refs/tags/}"
-          DEB=$(find result -name '*.deb' -type f | head -1)
+          # NOTE: trailing slash on result/ — find does not follow the
+          # result symlink without it
+          DEB=$(find result/ -name '*.deb' -type f | head -1)
           if [ -z "$DEB" ]; then
             echo "::error::no .deb found in result/"
             exit 1
