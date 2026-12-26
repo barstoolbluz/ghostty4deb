@@ -194,8 +194,8 @@ alongside the full application.
   produces the correct `.deb` for the current machine. No cross-compilation.
 - **Terminfo**: bundles `xterm-ghostty` (which ghostty sets as `$TERM`) but not
   `ghostty` (already provided by `ncurses-term`, would conflict on install).
-- **glibc >= 2.38 required** — the nix-built libraries reference symbols up to
-  `GLIBC_2.38`. Debian trixie (2.41) and Ubuntu 24.04+ (2.39) satisfy this.
+- **glibc >= 2.39 required** — the nix-built libraries reference symbols up to
+  `GLIBC_2.39`. Debian trixie (2.41) and Ubuntu 24.04+ (2.39) satisfy this.
 - **No auto-updates** — this is a local build, not a PPA.
 
 ## The Packaging System

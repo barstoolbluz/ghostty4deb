@@ -1,0 +1,89 @@
+name: release (arm64 .deb)
+
+# Builds the aarch64-linux .deb on a GitHub-hosted ARM runner and attaches it
+# to the GitHub release for the pushed tag. The amd64 .deb is built locally
+# (release.sh) and attached to the same release.
+#
+# Triggers:
+#   - push of a v* tag  -> build arm64 .deb, attach to that tag's release
+#                           (creates the release if it does not exist yet)
+#   - workflow_dispatch  -> build-only test run (artifact, no release changes)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  arm64-deb:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # For tag pushes this checks out the tagged commit; for dispatch
+          # runs, the branch the workflow was dispatched on.
+          ref: ${{ github.ref }}
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@v23
+
+      - name: Ensure flakes are enabled
+        run: |
+          mkdir -p ~/.config/nix
+          touch ~/.config/nix/nix.conf
+          grep -q '^extra-experimental-features' ~/.config/nix/nix.conf || \
+            echo 'extra-experimental-features = flakes nix-command' >> ~/.config/nix/nix.conf
+          nix --version
+
+      - name: Build aarch64 .deb
+        run: |
+          nix build .#packages.aarch64-linux.default
+          ls -la result/
+
+      - name: Upload .deb artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ghostty-arm64-deb
+          path: result/*.deb
+          if-no-files-found: error
+
+      - name: Attach arm64 .deb to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          TAG="${GITHUB_REF#refs/tags/}"
+          DEB=$(find result -name '*.deb' -type f | head -1)
+          if [ -z "$DEB" ]; then
+            echo "::error::no .deb found in result/"
+            exit 1
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG exists — uploading arm64 asset"
+            gh release upload "$TAG" "$DEB" --clobber
+          else
+            echo "No release for $TAG yet — creating it"
+            gh release create "$TAG" "$DEB" \
+              --title "Ghostty ${TAG#v}" \
+              --notes "Ghostty ${TAG#v} packaged as a self-contained \`.deb\` for Debian/Ubuntu.
+
+          ## Install
+
+          \`\`\`bash
+          sudo dpkg -i $(basename "$DEB")
+          \`\`\`
+
+          The amd64 asset is attached separately (built locally). See the
+          repository README for details."
+          fi
+          echo "Done: https://github.com/$GH_REPO/releases/tag/$TAG"

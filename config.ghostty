@@ -1,27 +1,96 @@
 # Font (ghostty default)
-font-size = 12
+font-size = 11
+# font-family = JetBrains Mono
+# font-family-bold = JetBrains Mono Bold
+# font-family-italic = JetBrains Mono Italic
+# font-family-bold-italic = JetBrains Mono Bold Italic
+# font-style = regular
+# adjust-cell-height = 2
 
 # Window
 window-width = 172
-window-height = 32
+window-height = 36
+# window-padding-x = 4
+# window-padding-y = 4
+# window-padding-balance = true
+# window-decoration = auto
+# window-title-font-family = JetBrains Mono
+# gtk-titlebar = true
+# fullscreen = true
 
 # Cursor
 cursor-style = block
 cursor-style-blink = false
+# cursor-color = #f0f0f0
+# cursor-text = #1d1919
 
 # Behavior
 copy-on-select = clipboard
 mouse-hide-while-typing = false
 confirm-close-surface = true
 right-click-action = paste
-keybind = ctrl+v=paste_from_clipboard
+# scrollback-limit = 10000
+# link-url = true
+# mouse-scroll-multiplier = 3
+# focus-follows-mouse = false
+# click-repetition-interval = 500
+# shell-integration = detect
+# shell-integration-features = cursor,sudo,title
 
-# Solid background
+# Keybinds
+keybind = ctrl+v=paste_from_clipboard
+keybind = f11=toggle_fullscreen
+keybind = alt+enter=toggle_fullscreen
+# keybind = ctrl+shift+f=toggle_fullscreen
+# keybind = ctrl+plus=increase_font_size:1
+# keybind = ctrl+minus=decrease_font_size:1
+# keybind = ctrl+0=reset_font_size
+# keybind = ctrl+shift+n=new_window
+# keybind = ctrl+shift+t=new_tab
+# keybind = ctrl+shift+w=close_surface
+# keybind = ctrl+tab=next_tab
+# keybind = ctrl+shift+tab=previous_tab
+# keybind = ctrl+shift+enter=new_split:right
+# keybind = ctrl+shift+o=new_split:down
+# keybind = ctrl+shift+j=goto_split:bottom
+# keybind = ctrl+shift+k=goto_split:top
+# keybind = ctrl+shift+h=goto_split:left
+# keybind = ctrl+shift+l=goto_split:right
+# keybind = ctrl+shift+z=toggle_split_zoom
+
+# Transparency / background blur
+# background-opacity = 0.85
+# unfocused-split-opacity = 0.9
+
+# Solid background (comment out to use transparency above)
 background-opacity = 1
+
+# Clipboard
+# clipboard-read = allow
+# clipboard-write = allow
+# clipboard-trim-trailing-spaces = true
+# clipboard-paste-protection = true
+# clipboard-paste-bracketed-safe = true
+
+# Bell
+# desktop-notifications = true
+# audible-bell = false
+# visual-bell = false
+
+# Scrollbar
+# gtk-scrollbar = false
+
+# Tab bar
+# gtk-tabs-location = top
+# gtk-tab-overview = false
 
 # Colors
 background = #1d1919
 foreground = #deddda
+# selection-background = #5587c4
+# selection-foreground = #ffffff
+# minimum-contrast = 1.0
+# bold-is-bright = true
 
 # Palette (colors 0-15)
 palette = 0=#000000
